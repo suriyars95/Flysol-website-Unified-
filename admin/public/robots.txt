@@ -1,0 +1,36 @@
+<?php
+header("Content-Type: text/plain; charset=UTF-8");
+
+require_once '../api/db_config.php';
+
+try {
+    // Get robots.txt content and base URL from database
+    $stmt = $pdo->query("SELECT robots_txt, base_url FROM sitemap_settings LIMIT 1");
+    $settings = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    if ($settings && $settings['robots_txt']) {
+        $content = $settings['robots_txt'];
+        $baseUrl = $settings['base_url'] ?? 'https://example.com';
+        
+        // Replace {BASE_URL} placeholder with actual base URL
+        $content = str_replace('{BASE_URL}', rtrim($baseUrl, '/'), $content);
+        
+        echo $content;
+    } else {
+        // Return default robots.txt if not set
+        echo "User-agent: *\n";
+        echo "Disallow: /admin\n";
+        echo "Disallow: /api\n";
+        echo "Disallow: /backend-api\n";
+        echo "Allow: /\n\n";
+        echo "# Sitemap\n";
+        echo "Sitemap: https://example.com/sitemap.xml\n";
+    }
+    
+} catch (PDOException $e) {
+    // Return basic robots.txt on error
+    echo "User-agent: *\n";
+    echo "Disallow: /admin\n";
+    echo "Allow: /\n";
+}
+?>

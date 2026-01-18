@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #8000FF;
+  /* Electric Purple */
+  --color-accent: #DC00FE;
+  /* Neon Phlox */
+  --color-secondary: #00CAFF;
+  /* Cyber Blue */
+  --color-background: #121212;
+  /* Deep Slate / Onyx */
+  --color-neutral: #4D4D4D;
+  /* Steel Grey */
+  --color-card: #4D4D4D;
+  /* Card Background (Steel Grey) */
+  --color-text: #F2F2F2;
+  /* Ice White */
+  --font-sans: 'Manrope', sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    @apply text-text bg-background antialiased;
+    /* Deep Slate background, Ice White text */
+  }
+}
+
+@layer utilities {
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+}
